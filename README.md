@@ -53,6 +53,6 @@ The dashboard's Summary page ties both together alongside revenue, category, and
 This started as a way to practice going end-to-end — raw CSV → SQL Server → DAX → a dashboard that actually tells a story instead of just showing numbers. The cohort retention logic and the funnel segmentation were the two pieces I spent the most time getting right, since they needed to hold up as real customer-behavior math, not just chart decoration.
 Feedback, issues, and PRs are welcome — feel free to open an issue if something in the SQL or DAX doesn't behave the way you'd expect on your own data.
 
-— Priyam Simalti
+— Mayank Sharma
 
 
