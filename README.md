@@ -187,6 +187,7 @@ This project demonstrates an end-to-end Business Intelligence workflow involving
 
 ## Repository Structure
 
+```text
 Customer-Retention-Conversion-Dashboard/
 │
 ├── PowerBI/
