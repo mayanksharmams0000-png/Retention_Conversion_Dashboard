@@ -206,6 +206,8 @@ Customer-Retention-Conversion-Dashboard/
 │
 └── README.md
 
+```
+
 ## Author's Note
 
 I built this project to strengthen my understanding of how raw data can be transformed into meaningful business insights. Working through the complete process—from data preparation and SQL analysis to DAX calculations and Power BI visualization—helped me connect technical skills with practical business problems.
