@@ -206,11 +206,15 @@ Customer-Retention-Conversion-Dashboard/
 │
 └── README.md
 
-## Author's note
+## Author's Note
 
-This started as a way to practice going end-to-end — raw CSV → SQL Server → DAX → a dashboard that actually tells a story instead of just showing numbers. The cohort retention logic and the funnel segmentation were the two pieces I spent the most time getting right, since they needed to hold up as real customer-behavior math, not just chart decoration.
-Feedback, issues, and PRs are welcome — feel free to open an issue if something in the SQL or DAX doesn't behave the way you'd expect on your own data.
+I built this project to strengthen my understanding of how raw data can be transformed into meaningful business insights. Working through the complete process—from data preparation and SQL analysis to DAX calculations and Power BI visualization—helped me connect technical skills with practical business problems.
 
-— Mayank Sharma
+One of the most interesting parts was developing the cohort retention analysis and customer segmentation logic, where getting the calculations right was just as important as presenting the results clearly.
 
+This project represents my hands-on learning in data analytics and business intelligence, and I'm continuously looking to improve through practical projects and feedback.
+
+Thank you for taking the time to explore my work!
+
+**Mayank Sharma**
 
