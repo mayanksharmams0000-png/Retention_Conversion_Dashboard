@@ -1,52 +1,209 @@
 # Customer Retention & Conversion Dashboard
 
-A Power BI dashboard analyzing customer conversion funnel stages and monthly retention cohorts from transactional sales data — built on SQL Server for data prep, DAX for measures, and a custom warm color theme.
+An end-to-end Business Intelligence project focused on analyzing customer purchasing behaviour, customer segmentation, repeat purchases, cohort retention, and regional sales performance using **SQL Server, Power BI, and DAX**.
 
-![Dashboard preview](./PowerBI/Retention-1.png)
+The project transforms 200,000 transactional sales records into interactive dashboards that provide insights into customer behaviour, business performance, and long-term retention patterns.
 
----
-
-**Quick links:**
-
-- [📊 Open the Power BI report](./PowerBI/Retention.pbix)
-- [🗄️ Phase 1 — database & table setup](./SQL/prdouct_DB_P1.sql)
-- [🗄️ Phase 2 — retention cohort query](./SQL/product_DB_P2.sql)
-- [📄 Source dataset (CSV)](./database/product_sales_dataset_final.csv)
+![Dashboard Preview](./PowerBI/Summary.jpg)
 
 ---
 
-## Overview
+## Project Overview
 
-This project tracks two connected questions about customer behavior:
-1. **Conversion** — how many customers move from a first purchase to becoming returning, repeat, and loyal buyers?
-2. **Retention** — of the customers who came back, how long do they actually stick around, cohort by cohort?
-The dashboard's Summary page ties both together alongside revenue, category, and regional breakdowns.
+This project focuses on understanding two important aspects of customer behaviour:
 
-## Pages
+- **Customer Conversion:** Understanding how customers progress from one-time buyers to returning, repeat, and loyal customers based on purchase frequency.
+- **Customer Retention:** Understanding how customer purchasing activity changes over time across different monthly cohorts.
 
-- **Summary** — KPI overview, quarterly revenue trend, revenue by category, category performance (revenue vs. loyalty) scatter, customer mix donut (new/returning/loyal), new-vs-returning customers over time, and a region performance table.
-- **Funnel Analysis** — conversion funnel from all customers through returning (2+ orders), repeat (3+ orders), to loyal (6+ orders).
-- **Cohort Analysis** — month-over-month retention heatmap matrix by cohort start month, sliceable by region.
-- **Regional Performance** — revenue, customer count, and repeat rate broken down by region.
+The project combines SQL-based data analysis, DAX calculations, and interactive Power BI visualizations to generate meaningful business insights.
 
-## Data pipeline
+---
 
-1. **`SQL/prdouct_DB_P1.sql`** creates `product_sales_db` and the `product_sales_dataset_final` table, then bulk-loads it from the CSV.
-2. **`SQL/product_DB_P2.sql`** computes the retention cohort matrix — first purchase month per customer, cohort sizes, and month-over-month retention rate, sliceable by region.
-3. Both the raw table and the cohort query output are loaded into Power BI as separate tables (no relationship between them — they answer different questions and don't share a clean join key).
+## Dashboard Pages
 
-## Tech stack
+### 1. Summary Dashboard
 
-- **SQL Server** — data loading and cohort retention calculation
-- **Power BI Desktop** — data modeling (DAX), visuals, custom theme
-- **DAX** — customer order count, funnel stage segmentation, repeat/loyal rate, time-based retention measures
+Provides an overview of overall business performance through key performance indicators and sales analysis.
 
-## How to open
+![Summary Dashboard](./PowerBI/Summary.jpg)
 
-1. Clone this repo.
-2. Run `SQL/prdouct_DB_P1.sql` against a SQL Server instance to create and load the base table (update the `BULK INSERT` file path to point at your local copy of `database/product_sales_dataset_final.csv`).
-3. Run `SQL/product_DB_P2.sql` to generate the cohort retention output.
-4. Open `PowerBI/Retention.pbix` in Power BI Desktop and point the data source connections at your SQL Server instance.
+### 2. Customer Analysis
+
+Examines customer purchasing behaviour and segmentation based on the number of orders placed.
+
+![Customer Analysis](./PowerBI/Customer_Analysis.jpg)
+
+**Key Metrics:**
+- Returning Customer Rate (2+ orders)
+- Repeat Customer Rate (3+ orders)
+- Loyal Customer Rate (6+ orders)
+- Customer segmentation by purchase frequency
+- Orders by customer segment
+- Revenue by customer segment
+
+### 3. Cohort Analysis
+
+Tracks monthly customer retention based on the first month of purchase.
+
+![Cohort Analysis](./PowerBI/Cohort_Analysis.jpg)
+
+**Key Analysis:**
+- Monthly customer cohorts
+- Total cohort size
+- Active customers by month
+- Month-over-month activity-based retention rates
+- Retention heatmap using conditional formatting
+
+### 4. Regional Performance
+
+Evaluates revenue and profitability across geographical regions.
+
+![Regional Performance](./PowerBI/Regional_Performance.jpg)
+
+**Key Analysis:**
+- Total revenue by region
+- Total profit by region
+- Revenue contribution by region
+- Profit margin by region
+- Revenue by state
+- Interactive region filtering
+
+---
+
+## Dataset
+
+- **Records:** 200,000
+- **Columns:** 14
+- **Data Type:** Transactional sales data
+- **Format:** Compressed CSV (GZIP)
+
+The dataset contains:
+- Order details
+- Customer information
+- City, state, region, and country
+- Product categories and subcategories
+- Product names
+- Quantity
+- Unit price
+- Revenue
+- Profit
+
+**Dataset File:** `database/product_sales_dataset.csv.gz`
+
+The GZIP file must be extracted before importing the CSV into SQL Server.
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| SQL Server | Database creation, data loading, and SQL analysis |
+| Power BI Desktop | Interactive dashboards and visualizations |
+| DAX | KPI calculations and customer segmentation |
+| Power Query | Data cleaning and transformation |
+| Git & GitHub | Version control and project documentation |
+
+---
+
+## SQL Analysis
+
+### Phase 1: Database Creation and Data Loading
+
+**Script:** `SQL/01_Create_Database_and_Load_Data.sql`
+
+- Created the `product_sales_db` database.
+- Designed the sales table with 14 columns.
+- Loaded transactional records using `BULK INSERT`.
+
+### Phase 2: Customer Cohort Retention Analysis
+
+**Script:** `SQL/02_Cohort_Retention_Analysis.sql`
+
+Used Common Table Expressions (CTEs) to:
+
+- Identify each customer's first purchase month.
+- Calculate total unique customers in each cohort.
+- Track customer purchasing activity across subsequent months.
+- Calculate monthly activity-based retention rates.
+
+---
+
+## Key DAX Measures
+
+The Power BI data model includes the following measures:
+
+- Total Revenue
+- Total Profit
+- Total Customers
+- Total Orders
+- Average Order Value (AOV)
+- Returning Customer Rate
+- Repeat Customer Rate
+- Loyal Customer Rate
+- Profit Margin
+- Revenue Contribution %
+
+### Customer Segmentation
+
+Customers are categorized based on their distinct order count:
+
+| Segment | Purchase Behaviour |
+|---|---|
+| One-Time | 1 order |
+| Returning | 2 orders |
+| Repeat | 3–5 orders |
+| Loyal | 6+ orders |
+
+---
+
+## How to Run the Project
+
+1. Clone or download this repository.
+2. Extract `database/product_sales_dataset.csv.gz`.
+3. Open SQL Server Management Studio (SSMS).
+4. Execute `SQL/01_Create_Database_and_Load_Data.sql` after updating the CSV file path in the `BULK INSERT` statement.
+5. Execute `SQL/02_Cohort_Retention_Analysis.sql` to generate the cohort retention analysis.
+6. Open `PowerBI/Retention.pbix` in Power BI Desktop.
+7. Configure the data source connections for your local SQL Server instance if required.
+
+**Note:** The Phase 1 SQL script contains a `DROP TABLE` statement. Review it before execution because it removes an existing table with the same name.
+
+---
+
+## Project Outcomes
+
+This project demonstrates an end-to-end Business Intelligence workflow involving:
+
+- Relational database creation and data ingestion.
+- SQL-based analytical queries and cohort calculations.
+- Customer segmentation using purchase frequency.
+- DAX-based business metrics and KPI calculations.
+- Interactive dashboard development.
+- Customer retention and regional performance analysis.
+- Data-driven business insights.
+
+---
+
+## Repository Structure
+
+Customer-Retention-Conversion-Dashboard/
+│
+├── PowerBI/
+│   ├── Cohort_Analysis.jpg
+│   ├── Customer_Analysis.jpg
+│   ├── Regional_Performance.jpg
+│   ├── Retention.pbix
+│   └── Summary.jpg
+│
+├── SQL/
+│   ├── 01_Create_Database_and_Load_Data.sql
+│   └── 02_Cohort_Retention_Analysis.sql
+│
+├── database/
+│   └── product_sales_dataset.csv.gz
+│
+└── README.md
 
 ## Author's note
 
